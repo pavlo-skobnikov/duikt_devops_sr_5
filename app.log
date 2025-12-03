@@ -1,0 +1,19 @@
+2025-12-03 23:52:41,767 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-03 23:52:41,767 [INFO] [33mPress CTRL+C to quit[0m
+2025-12-03 23:53:49,821 [INFO] Головна сторінка відвідана
+2025-12-03 23:53:49,824 [INFO] 127.0.0.1 - - [03/Dec/2025 23:53:49] "GET / HTTP/1.1" 200 -
+2025-12-03 23:55:25,526 [WARNING] Спроба доступу до заборонённого маршруту /error
+2025-12-03 23:55:25,527 [ERROR] Виникла помилка в додатку
+Traceback (most recent call last):
+  File "/Users/pavlo.skobnikov/dev/projects/personal/duikt_devops_sr_5/.venv/lib/python3.14/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/pavlo.skobnikov/dev/projects/personal/duikt_devops_sr_5/.venv/lib/python3.14/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/pavlo.skobnikov/dev/projects/personal/duikt_devops_sr_5/app.py", line 39, in error_route
+    raise Exception('Не можна використовувати цей маршрут 😡')
+Exception: Не можна використовувати цей маршрут 😡
+2025-12-03 23:55:25,537 [INFO] 127.0.0.1 - - [03/Dec/2025 23:55:25] "[35m[1mGET /error HTTP/1.1[0m" 500 -
+2025-12-03 23:56:39,762 [INFO] Джейсон маршрут відвіданий
+2025-12-03 23:56:39,763 [INFO] 127.0.0.1 - - [03/Dec/2025 23:56:39] "GET /status HTTP/1.1" 200 -
