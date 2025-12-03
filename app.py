@@ -1,6 +1,8 @@
 from flask import Flask, jsonify
 import logging
 import socket
+import time
+from datetime import datetime
 
 # Logger configuration.
 logging.basicConfig(
@@ -11,22 +13,19 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-# StatsD client.
-STATSD_HOST = 'localhost'
-STATSD_PORT = 8125
-
-def send_to_statsd(message):
-    """Надсилає повідомлення до імітаційного StatsD через UDP"""
-    try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        sock.sendto(message.encode('utf-8'), (STATSD_HOST, STATSD_PORT))
-        sock.close()
-    except Exception as e:
-        logger.warning(f'Не вдалося надіслати метрику до StatsD: {e}')
-
 # Flask application definition.
 app = Flask(__name__)
 
+# Application statistics
+start_time = time.time()
+request_count = 0
+
+# Middleware to count requests.
+@app.before_request
+def count_requests():
+    """Підрахунок кількості запитів"""
+    global request_count
+    request_count += 1
 
 # Routes.
 @app.route('/')
@@ -42,10 +41,26 @@ def error_route():
 @app.route('/status')
 def json_route():
     logger.info('Джейсон маршрут відвіданий')
+
     return jsonify(
-        response_type = 'json',
-        message = 'Привіт, я Jason! 😊',
+        response_type='json',
+        message='Привіт, я Jason! 😊',
+        request_count=request_count,
+        start_time=datetime.fromtimestamp(start_time).strftime('%Y-%m-%d %H:%M:%S')
     )
+
+# StatsD client.
+STATSD_HOST = 'localhost'
+STATSD_PORT = 8125
+
+def send_to_statsd(message):
+    """Надсилає повідомлення до імітаційного StatsD через UDP"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.sendto(message.encode('utf-8'), (STATSD_HOST, STATSD_PORT))
+        sock.close()
+    except Exception as e:
+        logger.warning(f'Не вдалося надіслати метрику до StatsD: {e}')
 
 # Error handling.
 @app.errorhandler(Exception)
